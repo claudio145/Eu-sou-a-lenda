@@ -1,0 +1,58 @@
+[gd_scene format=3 uid="uid://dhwm1ep7yoyot"]
+
+[ext_resource type="PackedScene" uid="uid://bh2uer1ffcyqu" path="res://Scenes/player.tscn" id="1_4cw5y"]
+[ext_resource type="PackedScene" uid="uid://dwyr0xaup68bj" path="res://inimigo.tscn" id="2_uqtxj"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_4cw5y"]
+size = Vector2(2000, 100)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_uqtxj"]
+size = Vector2(2001, 100)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_gqidu"]
+size = Vector2(100, 2000)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_glouy"]
+size = Vector2(100, 2000)
+
+[node name="mundo" type="Node2D" unique_id=203003323]
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1935963139]
+offset_left = -3.0
+offset_top = 4.0
+offset_right = 1997.0
+offset_bottom = 2004.0
+color = Color(0.54901963, 0.54901963, 0.5254902, 1)
+
+[node name="ColorRect2" type="ColorRect" parent="ColorRect" unique_id=35544364]
+layout_mode = 0
+offset_left = 3.0
+offset_top = -4.0
+offset_right = 2011.0
+offset_bottom = 231.0
+
+[node name="player" parent="." unique_id=1771083905 instance=ExtResource("1_4cw5y")]
+position = Vector2(858, 385)
+
+[node name="limites" type="StaticBody2D" parent="." unique_id=1628465493]
+collision_layer = 4
+collision_mask = 3
+
+[node name="cima" type="CollisionShape2D" parent="limites" unique_id=61927185]
+position = Vector2(987, 49)
+shape = SubResource("RectangleShape2D_4cw5y")
+
+[node name="baixo" type="CollisionShape2D" parent="limites" unique_id=72387809]
+position = Vector2(1020, 1973)
+shape = SubResource("RectangleShape2D_uqtxj")
+
+[node name="esquerda" type="CollisionShape2D" parent="limites" unique_id=1603431641]
+position = Vector2(43, 1014)
+shape = SubResource("RectangleShape2D_gqidu")
+
+[node name="direita" type="CollisionShape2D" parent="limites" unique_id=802260877]
+position = Vector2(1961, 1014)
+shape = SubResource("RectangleShape2D_glouy")
+
+[node name="inimigo" parent="." unique_id=1524115282 instance=ExtResource("2_uqtxj")]
+position = Vector2(1167, 450)

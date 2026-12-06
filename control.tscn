@@ -1,12 +1,15 @@
 [gd_scene format=3 uid="uid://dcw6kmq0dvkl2"]
 
-[node name="Control" type="Control" unique_id=1561887962]
+[ext_resource type="Script" uid="uid://cr803o64hd4d0" path="res://control.gd" id="1_0fbet"]
+
+[node name="start" type="Control" unique_id=1561887962]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+script = ExtResource("1_0fbet")
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=1176598153]
 layout_mode = 1
@@ -45,3 +48,5 @@ horizontal_alignment = 1
 layout_mode = 2
 theme_override_font_sizes/font_size = 24
 text = "COMECE"
+
+[connection signal="pressed" from="CenterContainer/VBoxContainer/Button" to="." method="_on_button_pressed"]

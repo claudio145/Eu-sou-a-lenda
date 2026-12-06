@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://lio1fa8ew870"]
+
+[ext_resource type="Script" uid="uid://d2esnt8xayr6q" path="res://static_body_2d.gd" id="1_dxkfk"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ctahk"]
+
+[node name="Parede" type="StaticBody2D" unique_id=416971740]
+script = ExtResource("1_dxkfk")
+
+[node name="Node2D" type="Node2D" parent="." unique_id=638172259]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=528393782]
+shape = SubResource("RectangleShape2D_ctahk")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1971240107]
+offset_right = 40.0
+offset_bottom = 40.0
