@@ -3,11 +3,12 @@ extends CharacterBody2D
 const SPEED = 150.0
 var direção = Vector2(1,0)
 var bala = preload("res://Scenes/bullet_2.tscn")
-var timeBullet = 1.0
+var timeBullet = 2.5
 var timerBullet = 0.0
 
 func _physics_process(delta: float) -> void:
 		velocity = SPEED*direção
+		atualizar_animacao()
 		timerBullet = timerBullet+delta
 		if timerBullet>=timeBullet:
 			atirar()
@@ -23,6 +24,19 @@ func _physics_process(delta: float) -> void:
 			var normal = get_slide_collision(0).get_normal()
 			position = position + (normal*2)
 			direção = normal.rotated(angulo)
+			atualizar_animacao()
+
+func atualizar_animacao():
+	if abs(direção.x)> abs(direção.y):
+		if direção.x>0:
+			$Sprite2D.animation = "direita"
+		else:
+			$Sprite2D.animation = "esquerda"
+	if abs(direção.y)> abs(direção.x):
+		if direção.y>0:
+			$Sprite2D.animation = "frente"
+		else:
+			$Sprite2D.animation = "tras"
 
 func atirar():
 	var projetil = bala.instantiate()
@@ -32,6 +46,7 @@ func atirar():
 	projetil.global_position = global_position
 	projetil.direction = direção
 func tomar_dano():
+	get_tree().current_scene.soma_pontos(10)
 	queue_free()
 
 

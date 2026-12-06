@@ -12,26 +12,46 @@ func _physics_process(delta: float) -> void:
 		velocity.x = SPEED
 		velocity.y = 0
 		direção = Vector2(1,0)
+		atualizar_animacao()
 	elif Input.is_action_pressed("ir_esquerd"):
 		velocity.x = -SPEED
 		velocity.y=0
 		direção = Vector2(-1,0)
+		atualizar_animacao()
 	else:
 		velocity.x=0
 	if Input.is_action_pressed("ir_frente"):
 		velocity.y = -SPEED
 		velocity.x = 0
 		direção = Vector2(0,-1)
+		atualizar_animacao()
 	elif Input.is_action_pressed("ir_tras"):
 		velocity.y = SPEED
 		velocity.x=0
 		direção = Vector2(0,1)
+		atualizar_animacao()
 	else:
 		velocity.y=0
 	if Input.is_action_just_pressed("atirar"):
 		atirar()
+	if velocity == Vector2.ZERO:
+		$Sprite2D.stop()
+		$Sprite2D.frame = 0
+	else:
+		$Sprite2D.play()
+
 
 	move_and_slide()
+	
+func atualizar_animacao():
+	if direção == Vector2(1, 0):
+		$Sprite2D.animation = "direita"
+	elif direção == Vector2(-1, 0):
+		$Sprite2D.animation = "esquerda"
+	elif direção == Vector2(0,-1):
+		$Sprite2D.animation = "tras"
+	elif direção == Vector2(0,1):
+		$Sprite2D.animation = "frente"
 
 func atirar():
 	var projetil = bala.instantiate()

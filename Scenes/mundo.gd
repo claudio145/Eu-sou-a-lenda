@@ -12,6 +12,7 @@ var inimigosmax2 = 2
 var inimigosmin2 = 1
 var qtd_inimigos2
 var tentativas = 0
+var pontos = 0
 
 var lar_max = 350
 var lar_mim = 150
@@ -31,23 +32,22 @@ var miny = 23
 var maxy2 = 722
 var miny2 = 104
 
-var proibido = [Rect2(0,304,344,386),Rect2(1257,15,344,386)]
+var proibido = [Rect2(0,304,344,386),Rect2(1257,15,344,386),Rect2(1394,357,173,251)]
 var permitido = false
 
 const espaço:= 162.0
 var aceitas: Array[Rect2] = []
 
+func soma_pontos(valor):
+	pontos = pontos + valor
+	global.atualizar_pontos(pontos)
+
 func _ready() -> void:
+	global.pontos = 0
 	gerar_paredes()
 	gerar_inimigos()
 	gerar_inimigos2()
-	print("sinal conectado: ", $porta.body_entered.is_connected(_on_porta_body_entered))
-	print("monitoring: ", $porta.monitoring)
-	print("shape desativado: ", $porta/CollisionShape2D.disabled)
-	print("mask da porta: ", $porta.collision_mask)
-	print("layer do player: ", $player.collision_layer)
-	print("mask enxerga player: ", ($porta.collision_mask & $player.collision_layer) != 0)
-
+	
 func gerar_paredes() -> void:
 	for i in 4:
 		var x
@@ -139,14 +139,17 @@ func gerar_sala() -> void:
 	gerar_paredes()
 	gerar_inimigos()
 	gerar_inimigos2()
+	$chao.modulate = Color.from_hsv(randf(), 0.35, 1.0)
 		
 			
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
-	pass
+	$HUD/vidas.text = "Vidas: " + str(max($player.vidas, 0))
+	$HUD2/Pontos.text = "Pontos: " + str(pontos)
 
 func _on_porta_body_entered(body: Node2D) -> void:
 	print("Porta tocada por: ", body.name)
 	if body == $player:
+		soma_pontos(50)
 		gerar_sala()
 		$player.position = Vector2(62.0, 437.0)

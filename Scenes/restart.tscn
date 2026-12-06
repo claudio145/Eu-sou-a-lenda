@@ -24,10 +24,10 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -101.0
-offset_top = -75.0
-offset_right = 110.0
-offset_bottom = 86.0
+offset_left = -301.0
+offset_top = -140.0
+offset_right = 266.0
+offset_bottom = 179.0
 grow_horizontal = 2
 grow_vertical = 2
 
@@ -43,5 +43,15 @@ horizontal_alignment = 1
 layout_mode = 2
 theme_override_font_sizes/font_size = 24
 text = "RECOMECE"
+
+[node name="Label2" type="Label" parent="ColorRect/VBoxContainer" unique_id=1381688650]
+layout_mode = 2
+theme_override_font_sizes/font_size = 26
+text = "score da partida: 0"
+
+[node name="Label3" type="Label" parent="ColorRect/VBoxContainer" unique_id=1424171747]
+layout_mode = 2
+theme_override_font_sizes/font_size = 23
+text = "record: 0"
 
 [connection signal="pressed" from="ColorRect/VBoxContainer/Button" to="." method="_on_button_pressed"]

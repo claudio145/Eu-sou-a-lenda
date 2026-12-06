@@ -1,10 +1,117 @@
 [gd_scene format=3 uid="uid://dwyr0xaup68bj"]
 
 [ext_resource type="Script" uid="uid://bltytfrm25ca8" path="res://inimigo.gd" id="1_0b8xr"]
-[ext_resource type="Texture2D" uid="uid://ck7m6p8dxkssc" path="res://icon.svg" id="2_g45jm"]
+[ext_resource type="Texture2D" uid="uid://d2dlw713uji33" path="res://$winston_undead_walk_cycle.png" id="2_0b8xr"]
 
-[sub_resource type="CircleShape2D" id="CircleShape2D_enrbn"]
-radius = 80.895
+[sub_resource type="AtlasTexture" id="AtlasTexture_g45jm"]
+atlas = ExtResource("2_0b8xr")
+region = Rect2(0, 144, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_enrbn"]
+atlas = ExtResource("2_0b8xr")
+region = Rect2(48, 144, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_l0fh3"]
+atlas = ExtResource("2_0b8xr")
+region = Rect2(96, 144, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_o83ti"]
+atlas = ExtResource("2_0b8xr")
+region = Rect2(0, 96, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5cs1f"]
+atlas = ExtResource("2_0b8xr")
+region = Rect2(48, 96, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ekwcj"]
+atlas = ExtResource("2_0b8xr")
+region = Rect2(96, 96, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_eewpo"]
+atlas = ExtResource("2_0b8xr")
+region = Rect2(0, 48, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3af6e"]
+atlas = ExtResource("2_0b8xr")
+region = Rect2(48, 48, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nglqo"]
+atlas = ExtResource("2_0b8xr")
+region = Rect2(96, 48, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_f2mw5"]
+atlas = ExtResource("2_0b8xr")
+region = Rect2(0, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kus2f"]
+atlas = ExtResource("2_0b8xr")
+region = Rect2(48, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ftkuo"]
+atlas = ExtResource("2_0b8xr")
+region = Rect2(96, 0, 48, 48)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_hydjg"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_g45jm")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_enrbn")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_l0fh3")
+}],
+"loop": true,
+"name": &"atras",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_o83ti")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5cs1f")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ekwcj")
+}],
+"loop": true,
+"name": &"direita",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_eewpo")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3af6e")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nglqo")
+}],
+"loop": true,
+"name": &"esquerda",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_f2mw5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kus2f")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ftkuo")
+}],
+"loop": true,
+"name": &"frente",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_0b8xr"]
+size = Vector2(48, 155)
 
 [node name="inimigo" type="CharacterBody2D" unique_id=1524115282 groups=["enemy"]]
 collision_layer = 4
@@ -13,11 +120,15 @@ script = ExtResource("1_0b8xr")
 
 [node name="Node2D" type="Node2D" parent="." unique_id=1666095705]
 
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=2120019804]
-texture = ExtResource("2_g45jm")
+[node name="Sprite2D" type="AnimatedSprite2D" parent="." unique_id=1877077885]
+position = Vector2(37.5, 30.999994)
+scale = Vector2(3.5625, 3.4583333)
+sprite_frames = SubResource("SpriteFrames_hydjg")
+animation = &"esquerda"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1890776717]
-shape = SubResource("CircleShape2D_enrbn")
+position = Vector2(35, 31.5)
+shape = SubResource("RectangleShape2D_0b8xr")
 
 [node name="Area2D" type="Area2D" parent="." unique_id=1753042067]
 collision_layer = 4

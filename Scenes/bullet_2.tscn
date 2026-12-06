@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://c1gv46uhifehv"]
 
 [ext_resource type="Script" uid="uid://b4cebputt3tmi" path="res://bullet_2.gd" id="1_xs6d3"]
-[ext_resource type="Texture2D" uid="uid://ck7m6p8dxkssc" path="res://icon.svg" id="2_mvdab"]
+[ext_resource type="Texture2D" uid="uid://dnx72hpw2b7vp" path="res://Assents/Rock Pile 5 - WHITE - BIG.PNG" id="2_xs6d3"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_41pwb"]
 radius = 11.401754
@@ -17,7 +17,8 @@ script = ExtResource("1_xs6d3")
 shape = SubResource("CircleShape2D_41pwb")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=252686802]
-scale = Vector2(0.15, 0.15)
-texture = ExtResource("2_mvdab")
+position = Vector2(1.000001, -0.9999995)
+scale = Vector2(0.42115387, 0.675)
+texture = ExtResource("2_xs6d3")
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]

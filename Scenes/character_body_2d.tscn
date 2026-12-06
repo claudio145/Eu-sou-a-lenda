@@ -1,10 +1,117 @@
 [gd_scene format=3 uid="uid://drssbyuvayjbw"]
 
 [ext_resource type="Script" uid="uid://wu1rjaenktb5" path="res://character_body_2d.gd" id="1_88kja"]
-[ext_resource type="Texture2D" uid="uid://ck7m6p8dxkssc" path="res://icon.svg" id="2_it8n0"]
+[ext_resource type="Texture2D" uid="uid://ddm7chxesoqis" path="res://Assents/$wyoming_undead_walk_cycle.png" id="2_88kja"]
 
-[sub_resource type="CircleShape2D" id="CircleShape2D_gbyq6"]
-radius = 73.43705
+[sub_resource type="AtlasTexture" id="AtlasTexture_it8n0"]
+atlas = ExtResource("2_88kja")
+region = Rect2(0, 96, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gbyq6"]
+atlas = ExtResource("2_88kja")
+region = Rect2(48, 96, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pbq55"]
+atlas = ExtResource("2_88kja")
+region = Rect2(96, 96, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_t38ji"]
+atlas = ExtResource("2_88kja")
+region = Rect2(0, 48, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pbj7x"]
+atlas = ExtResource("2_88kja")
+region = Rect2(48, 48, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fxof2"]
+atlas = ExtResource("2_88kja")
+region = Rect2(96, 48, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_601d1"]
+atlas = ExtResource("2_88kja")
+region = Rect2(0, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6d06k"]
+atlas = ExtResource("2_88kja")
+region = Rect2(48, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_p20bj"]
+atlas = ExtResource("2_88kja")
+region = Rect2(96, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ancw4"]
+atlas = ExtResource("2_88kja")
+region = Rect2(0, 144, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8ldn0"]
+atlas = ExtResource("2_88kja")
+region = Rect2(48, 144, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_o8di4"]
+atlas = ExtResource("2_88kja")
+region = Rect2(96, 144, 48, 48)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_3d168"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_it8n0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gbyq6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pbq55")
+}],
+"loop": true,
+"name": &"direita",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_t38ji")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pbj7x")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fxof2")
+}],
+"loop": true,
+"name": &"esquerda",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_601d1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6d06k")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_p20bj")
+}],
+"loop": true,
+"name": &"frente",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ancw4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8ldn0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_o8di4")
+}],
+"loop": true,
+"name": &"tras",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_88kja"]
+size = Vector2(53, 140)
 
 [node name="inimigo2" type="CharacterBody2D" unique_id=1102664569]
 collision_layer = 4
@@ -13,13 +120,17 @@ script = ExtResource("1_88kja")
 
 [node name="Node2D" type="Node2D" parent="." unique_id=41315265]
 
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=908998939 groups=["enemy2"]]
-texture = ExtResource("2_it8n0")
+[node name="Sprite2D" type="AnimatedSprite2D" parent="." unique_id=487823516 groups=["enemy2"]]
+position = Vector2(15.499994, 20.500004)
+scale = Vector2(3.1041663, 3.0208335)
+sprite_frames = SubResource("SpriteFrames_3d168")
+animation = &"esquerda"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1972087165]
 light_mask = 4
 visibility_layer = 3
-shape = SubResource("CircleShape2D_gbyq6")
+position = Vector2(8.5, 18)
+shape = SubResource("RectangleShape2D_88kja")
 
 [node name="Area2D" type="Area2D" parent="." unique_id=308978095]
 collision_mask = 7

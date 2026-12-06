@@ -16,3 +16,4 @@ shape = SubResource("RectangleShape2D_ctahk")
 [node name="ColorRect" type="ColorRect" parent="." unique_id=1971240107]
 offset_right = 40.0
 offset_bottom = 40.0
+color = Color(0.43137255, 0.4392157, 0.44705883, 1)
