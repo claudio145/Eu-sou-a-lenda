@@ -13,12 +13,9 @@ func _process(delta: float) -> void:
 	pass
 
 
-func _on_visible_on_screen_enabler_2d_screen_exited() -> void:
-	pass # Replace with function body.
-	queue_free()
-
-
 func _on_body_entered(body: Node2D) -> void:
 	if body.is_in_group("player"):
 		return
+	if body.has_method("tomar_dano"):
+		body.tomar_dano()
 	queue_free()

@@ -22,5 +22,6 @@ visibility_layer = 3
 shape = SubResource("CircleShape2D_gbyq6")
 
 [node name="Area2D" type="Area2D" parent="." unique_id=308978095]
+collision_mask = 7
 
 [connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]

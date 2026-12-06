@@ -48,10 +48,10 @@ offset_right = 1601.0
 offset_bottom = 401.0
 
 [node name="player" parent="." unique_id=1771083905 instance=ExtResource("1_4cw5y")]
-position = Vector2(73, 428)
+position = Vector2(83, 456)
 
 [node name="limites" type="StaticBody2D" parent="." unique_id=1628465493]
-collision_mask = 0
+collision_mask = 5
 
 [node name="cima" type="CollisionShape2D" parent="limites" unique_id=61927185]
 position = Vector2(819, -90)
@@ -79,6 +79,7 @@ position = Vector2(1098, 271)
 
 [node name="Parede" parent="Paredes" unique_id=1385145744 instance=ExtResource("5_yf8a8")]
 position = Vector2(-85, -90)
+collision_mask = 5
 
 [node name="Inimigo" type="Node2D" parent="." unique_id=1033902407]
 

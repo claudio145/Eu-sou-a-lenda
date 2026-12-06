@@ -8,6 +8,8 @@ radius = 78.64477
 
 [node name="player" type="CharacterBody2D" unique_id=1771083905 groups=["player"]]
 position = Vector2(243, 0)
+collision_layer = 2
+collision_mask = 5
 script = ExtResource("1_cvnsp")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1297216114]
@@ -15,7 +17,14 @@ position = Vector2(8, 7)
 texture = ExtResource("2_6t5aa")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1413997137]
-position = Vector2(8, 8)
+position = Vector2(8, -7)
 shape = SubResource("CircleShape2D_vgqql")
 
 [node name="Node2D" type="Node2D" parent="." unique_id=2039353898]
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1326222088]
+position = Vector2(15, 5)
+limit_left = -16
+limit_top = -28
+limit_right = 1545
+limit_bottom = 847

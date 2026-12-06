@@ -4,7 +4,7 @@ extends Node2D
 @export var inimigo_cena: PackedScene
 @export var inimigo2_cena: PackedScene
 
-var inimigosmax = 7
+var inimigosmax = 6
 var inimigosmin = 3
 var qtd_inimigos
 var tamanho_inimigo = 81.0

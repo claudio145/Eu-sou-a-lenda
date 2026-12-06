@@ -8,7 +8,7 @@ radius = 80.895
 
 [node name="inimigo" type="CharacterBody2D" unique_id=1524115282 groups=["enemy"]]
 collision_layer = 4
-collision_mask = 3
+collision_mask = 7
 script = ExtResource("1_0b8xr")
 
 [node name="Node2D" type="Node2D" parent="." unique_id=1666095705]
@@ -20,5 +20,7 @@ texture = ExtResource("2_g45jm")
 shape = SubResource("CircleShape2D_enrbn")
 
 [node name="Area2D" type="Area2D" parent="." unique_id=1753042067]
+collision_layer = 4
+collision_mask = 7
 
 [connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]

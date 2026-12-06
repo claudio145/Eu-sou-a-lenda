@@ -5,6 +5,7 @@
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ctahk"]
 
 [node name="Parede" type="StaticBody2D" unique_id=416971740]
+collision_mask = 0
 script = ExtResource("1_dxkfk")
 
 [node name="Node2D" type="Node2D" parent="." unique_id=638172259]
