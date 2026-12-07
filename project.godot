@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="Eu sou a lenda"
-run/main_scene="uid://bdst4wv7a3cgj"
+run/main_scene="uid://cet7l7ntu72vy"
 config/features=PackedStringArray("4.6", "GL Compatibility")
 config/icon="res://icon.svg"
 
