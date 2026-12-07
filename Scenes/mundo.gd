@@ -4,7 +4,7 @@ extends Node2D
 @export var inimigo_cena: PackedScene
 @export var inimigo2_cena: PackedScene
 
-var inimigosmax = 6
+var inimigosmax = 5
 var inimigosmin = 3
 var qtd_inimigos
 var tamanho_inimigo = 81.0
@@ -20,19 +20,20 @@ var lar_mim = 150
 var alt_max = 45
 var alt_mim = 30
 
-var maxx = 1494
-var minx = 14
+var maxx = 1528
+var minx = 8
 
-var maxx2 = 1413
-var minx2 = 95
+var maxx2 = 1447
+var minx2 = 89
 
-var maxy = 803
-var miny = 23
+var maxy = 759
+var miny = 9
 
-var maxy2 = 722
-var miny2 = 104
+var maxy2 = 678
+var miny2 = 90
 
 var proibido = [Rect2(0,304,344,386),Rect2(1257,15,344,386),Rect2(1394,357,173,251)]
+var area_jogo = Rect2(8,9,1520,750)
 var permitido = false
 
 const espaço:= 162.0
@@ -49,7 +50,8 @@ func _ready() -> void:
 	gerar_inimigos2()
 	
 func gerar_paredes() -> void:
-	for i in 4:
+	for i in 5:
+		tentativas = 0
 		var x
 		var y
 		var largura
@@ -59,11 +61,12 @@ func gerar_paredes() -> void:
 		var girada = randf()<0.5
 		
 		permitido = false
-		while permitido == false:
+		while permitido == false and tentativas <100:
 			largura = randf_range(lar_max,lar_mim)
 			altura = randf_range(alt_max,alt_mim)
 			x = randf_range(maxx,minx)
 			y = randf_range(maxy,miny)
+			tentativas = tentativas+1
 			if girada:
 				retangulo = Rect2(x - altura / 2, y - largura / 2, altura, largura)
 			else:
@@ -75,14 +78,16 @@ func gerar_paredes() -> void:
 			for outra in aceitas:
 				if retangulo.grow(espaço).intersects(outra):
 					permitido = false
-					
-		aceitas.append(retangulo)		
-		parede = paredes_cena.instantiate()
-		$Paredes.add_child(parede)
-		parede.position = Vector2(x,y)
-		parede.tamanho_parede(Vector2(largura,altura))
-		if girada:
-			parede.rotation_degrees = 90
+			if not area_jogo.encloses(retangulo):
+				permitido = false
+		if permitido:
+			aceitas.append(retangulo)		
+			parede = paredes_cena.instantiate()
+			$Paredes.add_child(parede)
+			parede.position = Vector2(x,y)
+			parede.tamanho_parede(Vector2(largura,altura))
+			if girada:
+				parede.rotation_degrees = 90
 			
 		
 func gerar_inimigos() -> void:
@@ -135,11 +140,15 @@ func gerar_sala() -> void:
 		filho.queue_free()
 	for filho in $Inimigo2.get_children():
 		filho.queue_free()
+	for r in aceitas:
+		if not area_jogo.encloses(r):
+			print("PAREDE FORA: ", r)
 	aceitas.clear()
 	gerar_paredes()
 	gerar_inimigos()
 	gerar_inimigos2()
 	$chao.modulate = Color.from_hsv(randf(), 0.35, 1.0)
+	
 		
 			
 # Called every frame. 'delta' is the elapsed time since the previous frame.
