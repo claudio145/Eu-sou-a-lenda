@@ -140,9 +140,6 @@ func gerar_sala() -> void:
 		filho.queue_free()
 	for filho in $Inimigo2.get_children():
 		filho.queue_free()
-	for r in aceitas:
-		if not area_jogo.encloses(r):
-			print("PAREDE FORA: ", r)
 	aceitas.clear()
 	gerar_paredes()
 	gerar_inimigos()
